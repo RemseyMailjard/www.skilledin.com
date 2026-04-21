@@ -1,314 +1,235 @@
-<div class="page-shell">
-  <header class="hero">
-    <nav class="topbar" aria-label="Hoofdnavigatie">
+<div class="layout-shell">
+  <header class="topbar" aria-label="Hoofdnavigatie">
+    <div class="topbar-left">
       <a class="brand" href="#top" aria-label="Skilledin home">
-        <span class="brand-mark">S</span>
-        <span class="brand-text">Skilledin</span>
+        <span class="brand-mark">in</span>
       </a>
 
-      <div class="topbar-links">
-        <a href="#expertise">Expertise</a>
-        <a href="#programma">Programma</a>
-        <a href="#contact">Contact</a>
+      <div class="search-chip" aria-label="Zoekveld suggestie">
+        Zoek naar training, Copilot of Azure
       </div>
-    </nav>
+    </div>
 
-    <section class="hero-grid" id="top">
-      <div class="hero-copy">
-        <p class="eyebrow">IT-trainingsbureau voor moderne werkplekken</p>
+    <nav class="primary-nav" aria-label="Primaire navigatie">
+      <a class="nav-item nav-item-active" href="#expertise">
+        <span class="nav-icon" aria-hidden="true"></span>
+        <span>Expertise</span>
+      </a>
+      <a class="nav-item" href="#programma">
+        <span class="nav-icon" aria-hidden="true"></span>
+        <span>Trajecten</span>
+      </a>
+      <a class="nav-item" href="#aanpak">
+        <span class="nav-icon" aria-hidden="true"></span>
+        <span>Aanpak</span>
+      </a>
+      <a class="nav-item" href="#contact">
+        <span class="nav-icon" aria-hidden="true"></span>
+        <span>Contact</span>
+      </a>
+    </nav>
+  </header>
+
+  <div class="content-grid" id="top">
+    <aside class="left-rail" aria-label="Bedrijfsprofiel">
+      <section class="card profile-card">
+        <div class="profile-banner"></div>
+        <div class="profile-content">
+          <div class="profile-avatar" aria-hidden="true">S</div>
+          <h2>Skilledin</h2>
+          <p class="profile-headline">IT-trainingsbureau gespecialiseerd in AI, Microsoft 365 en Azure</p>
+          <p class="profile-meta">Amsterdam · Incompany · Live online</p>
+
+          <dl class="profile-stats" aria-label="Organisatie-impact">
+            @for (metric of impactMetrics; track metric.label) {
+            <div>
+              <dt>{{ metric.label }}</dt>
+              <dd>{{ metric.value }}</dd>
+            </div>
+            }
+          </dl>
+        </div>
+      </section>
+
+      <section class="card side-card">
+        <h3>Snelle ingangen</h3>
+        <ul class="link-list">
+          @for (link of quickLinks; track link.label) {
+          <li>
+            <a href="#contact">
+              <strong>{{ link.label }}</strong>
+              <span>{{ link.hint }}</span>
+            </a>
+          </li>
+          }
+        </ul>
+      </section>
+
+      <section class="card side-card">
+        <h3>Klantcases</h3>
+        <ul class="case-list">
+          @for (item of caseStudies; track item.client) {
+          <li class="case-item">
+            <strong>{{ item.client }}</strong>
+            <span>{{ item.sector }}</span>
+            <p>{{ item.challenge }}</p>
+            <p class="case-result">{{ item.result }}</p>
+          </li>
+          }
+        </ul>
+      </section>
+    </aside>
+
+    <main class="feed" aria-label="Homepage content">
+      <article class="card post-card hero-card" id="expertise">
+        <div class="post-header">
+          <div class="mini-avatar" aria-hidden="true">S</div>
+          <div>
+            <p class="post-author">Skilledin</p>
+            <p class="post-meta">Trainingspartner voor moderne digitale teams</p>
+          </div>
+        </div>
+
         <h1>Versnel AI-, Microsoft 365- en Azure-skills in je organisatie.</h1>
-        <p class="hero-text">
-          We ontwerpen trainingen die techniek, adoptie en governance samenbrengen.
-          Praktisch voor professionals, helder voor management en direct toepasbaar op de werkvloer.
+        <p class="lead-text">
+          We helpen teams sneller waarde halen uit nieuwe technologie met praktische trainingen,
+          herkenbare cases en een aanpak die techniek, adoptie en governance bij elkaar brengt.
         </p>
 
-        <div class="hero-actions">
+        <div class="action-row">
           <a class="button button-primary" href="#programma">Bekijk trajecten</a>
           <a class="button button-secondary" href="mailto:hello@skilledin.com">Plan een intake</a>
         </div>
+      </article>
 
-        <dl class="metrics" aria-label="Impact van Skilledin">
-          @for (metric of impactMetrics; track metric.label) {
-          <div>
-            <dt>{{ metric.value }}</dt>
-            <dd>{{ metric.label }}</dd>
-          </div>
+      <article class="card post-card">
+        <div class="section-bar">
+          <h3>Waar we teams op trainen</h3>
+          <a class="text-link" href="#contact">Bespreek jullie situatie</a>
+        </div>
+
+        <div class="stack-list">
+          @for (area of expertiseAreas; track area.title) {
+          <section class="stack-item">
+            <div class="stack-item-header">
+              <div class="mini-avatar muted-avatar" aria-hidden="true">{{ area.title.charAt(0) }}</div>
+              <div>
+                <p class="post-author">{{ area.title }}</p>
+                <p class="post-meta">Praktijkgericht, concreet en direct toepasbaar</p>
+              </div>
+            </div>
+
+            <p>{{ area.summary }}</p>
+
+            <ul class="tag-list">
+              @for (bullet of area.bullets; track bullet) {
+              <li>{{ bullet }}</li>
+              }
+            </ul>
+          </section>
           }
-        </dl>
-      </div>
+        </div>
+      </article>
 
-      <aside class="hero-panel" aria-label="Positionering">
-        <p class="panel-kicker">Waar wij sterk in zijn</p>
-        <ul class="signal-list">
+      <article class="card post-card" id="programma">
+        <div class="section-bar">
+          <h3>Programma-aanpak</h3>
+          <span class="meta-note">Vorm volgt doel, team en volwassenheid</span>
+        </div>
+
+        <div class="stack-list">
+          @for (track of programTracks; track track.title) {
+          <section class="stack-item">
+            <div class="stack-item-header">
+              <div class="mini-avatar" aria-hidden="true">{{ track.title.charAt(0) }}</div>
+              <div>
+                <p class="post-author">{{ track.title }}</p>
+                <p class="post-meta">{{ track.audience }}</p>
+              </div>
+            </div>
+
+            <dl class="detail-list">
+              <div>
+                <dt>Format</dt>
+                <dd>{{ track.format }}</dd>
+              </div>
+              <div>
+                <dt>Resultaat</dt>
+                <dd>{{ track.result }}</dd>
+              </div>
+            </dl>
+          </section>
+          }
+        </div>
+      </article>
+
+      <article class="card post-card" id="aanpak">
+        <div class="section-bar">
+          <h3>Waarom dit werkt</h3>
+          <span class="meta-note">Geen generieke slide-decks</span>
+        </div>
+
+        <ul class="trust-list">
           @for (point of trustPoints; track point) {
           <li>{{ point }}</li>
           }
         </ul>
+      </article>
+    </main>
 
-        <div class="panel-card">
-          <p class="panel-label">Focus voor 2026</p>
-          <p class="panel-title">Van experiment naar structurele capability.</p>
-          <p>
-            Niet alleen tools uitleggen, maar teams laten werken met concrete use cases,
-            guardrails en een realistisch adoptieritme.
-          </p>
-        </div>
-      </aside>
-    </section>
-  </header>
-
-  <main>
-    <section class="section section-light" id="expertise">
-      <div class="section-heading">
-        <p class="eyebrow">Expertise</p>
-        <h2>Drie domeinen, een leerfilosofie.</h2>
-        <p>
-          We combineren technische diepgang met duidelijke businessrelevantie, zodat deelnemers
-          niet alleen begrijpen hoe iets werkt, maar ook waarom het ertoe doet.
-        </p>
-      </div>
-
-      <div class="card-grid">
-        @for (area of expertiseAreas; track area.title) {
-        <article class="info-card">
-          <h3>{{ area.title }}</h3>
-          <p>{{ area.summary }}</p>
-          <ul>
-            @for (bullet of area.bullets; track bullet) {
-            <li>{{ bullet }}</li>
-            }
-          </ul>
-        </article>
-        }
-      </div>
-    </section>
-
-    <section class="section section-dark" id="programma">
-      <div class="section-heading split-heading">
-        <div>
-          <p class="eyebrow">Programma-aanpak</p>
-          <h2>Trajecten die passen bij tempo, rol en volwassenheid.</h2>
-        </div>
-        <p>
-          Van een compacte inspiratiesessie tot een meerweeks leerprogramma: de vorm volgt het doel.
-        </p>
-      </div>
-
-      <div class="program-grid">
-        @for (track of programTracks; track track.title) {
-        <article class="program-card">
-          <h3>{{ track.title }}</h3>
-          <p class="program-audience">{{ track.audience }}</p>
-          <dl>
-            <div>
-              <dt>Format</dt>
-              <dd>{{ track.format }}</dd>
-            </div>
-            <div>
-              <dt>Resultaat</dt>
-              <dd>{{ track.result }}</dd>
-            </div>
-          </dl>
-        </article>
-        }
-      </div>
-    </section>
-
-    <section class="section section-accent" aria-labelledby="why-skilledin-title">
-      <div class="section-heading compact-heading">
-        <p class="eyebrow">Waarom Skilledin</p>
-        <h2 id="why-skilledin-title">Geen generieke slide-decks, maar leerervaringen die landen.</h2>
-      </div>
-
-      <div class="promise-grid">
-        <article>
-          <h3>Voor IT en business</h3>
-          <p>
-            Technische teams krijgen diepgang, eindgebruikers krijgen houvast en leidinggevenden krijgen overzicht.
-          </p>
-        </article>
-        <article>
-          <h3>Met eigen cases</h3>
-          <p>
-            We vertalen jullie tools, processen en risico's naar oefeningen die herkenbaar en bruikbaar zijn.
-          </p>
-        </article>
-        <article>
-          <h3>Meetbaar resultaat</h3>
-          <p>
-            Elk traject stuurt op concreet gedrag: slimmer samenwerken, veiliger werken en sneller waarde creëren.
-          </p>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer" id="contact">
-    <div>
-      <p class="eyebrow">Klaar voor de volgende stap?</p>
-      <h2>Plan een intake voor een maatwerk trainingstraject.</h2>
-    </div>
-
-    <div class="footer-actions">
-      <a class="button button-primary" href="mailto:hello@skilledin.com">hello@skilledin.com</a>
-      <p>Amsterdam · Incompany · Live online</p>
-    </div>
-  </footer>
-</div>
-<div class="page-shell">
-  <header class="hero">
-    <nav class="topbar" aria-label="Hoofdnavigatie">
-      <a class="brand" href="#top" aria-label="Skilledin home">
-        <span class="brand-mark">S</span>
-        <span class="brand-text">Skilledin</span>
-      </a>
-
-      <div class="topbar-links">
-        <a href="#expertise">Expertise</a>
-        <a href="#programma">Programma</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </nav>
-
-    <section class="hero-grid" id="top">
-      <div class="hero-copy">
-        <p class="eyebrow">IT-trainingsbureau voor moderne werkplekken</p>
-        <h1>Versnel AI-, Microsoft 365- en Azure-skills in je organisatie.</h1>
-        <p class="hero-text">
-          We ontwerpen trainingen die techniek, adoptie en governance samenbrengen.
-          Praktisch voor professionals, helder voor management en direct toepasbaar op de werkvloer.
-        </p>
-
-        <div class="hero-actions">
-          <a class="button button-primary" href="#programma">Bekijk trajecten</a>
-          <a class="button button-secondary" href="mailto:hello@skilledin.com">Plan een intake</a>
+    <aside class="right-rail" aria-label="Aanvullende informatie">
+      <section class="card side-card">
+        <div class="section-bar compact-bar">
+          <h3>Skilledin Nieuws</h3>
+          <span class="meta-note">Actueel</span>
         </div>
 
-        <dl class="metrics" aria-label="Impact van Skilledin">
-          @for (metric of impactMetrics; track metric.label) {
-          <div>
-            <dt>{{ metric.value }}</dt>
-            <dd>{{ metric.label }}</dd>
-          </div>
+        <ol class="news-list">
+          @for (item of sidebarUpdates; track item.title) {
+          <li>
+            <strong>{{ item.title }}</strong>
+            <span>{{ item.meta }}</span>
+          </li>
           }
-        </dl>
-      </div>
+        </ol>
+      </section>
 
-      <aside class="hero-panel" aria-label="Positionering">
-        <p class="panel-kicker">Waar wij sterk in zijn</p>
-        <ul class="signal-list">
-          @for (point of trustPoints; track point) {
-          <li>{{ point }}</li>
+      <section class="card side-card">
+        <h3>Wat klanten zeggen</h3>
+        <blockquote class="quote-card">
+          <p>{{ testimonial.quote }}</p>
+          <footer>
+            <strong>{{ testimonial.name }}</strong>
+            <span>{{ testimonial.role }} · {{ testimonial.company }}</span>
+          </footer>
+        </blockquote>
+      </section>
+
+      <section class="card side-card">
+        <div class="section-bar compact-bar">
+          <h3>Trainingsagenda</h3>
+          <span class="meta-note">Komende sessies</span>
+        </div>
+
+        <ul class="agenda-list">
+          @for (slot of trainingSlots; track slot.title) {
+          <li>
+            <strong>{{ slot.title }}</strong>
+            <span>{{ slot.date }}</span>
+            <p>{{ slot.audience }}</p>
+          </li>
           }
         </ul>
+      </section>
 
-        <div class="panel-card">
-          <p class="panel-label">Focus voor 2026</p>
-          <p class="panel-title">Van experiment naar structurele capability.</p>
-          <p>
-            Niet alleen tools uitleggen, maar teams laten werken met concrete use cases,
-            guardrails en een realistisch adoptieritme.
-          </p>
-        </div>
-      </aside>
-    </section>
-  </header>
-
-  <main>
-    <section class="section section-light" id="expertise">
-      <div class="section-heading">
-        <p class="eyebrow">Expertise</p>
-        <h2>Drie domeinen, één leerfilosofie.</h2>
+      <section class="card side-card" id="contact">
+        <h3>Contact</h3>
         <p>
-          We combineren technische diepgang met duidelijke businessrelevantie, zodat deelnemers
-          niet alleen begrijpen hoe iets werkt, maar ook waarom het ertoe doet.
+          Wil je een leertraject voor een team, afdeling of leiderschapsgroep uitwerken?
+          Dan starten we met een korte intake op context, doel en niveau.
         </p>
-      </div>
-
-      <div class="card-grid">
-        @for (area of expertiseAreas; track area.title) {
-        <article class="info-card">
-          <h3>{{ area.title }}</h3>
-          <p>{{ area.summary }}</p>
-          <ul>
-            @for (bullet of area.bullets; track bullet) {
-            <li>{{ bullet }}</li>
-            }
-          </ul>
-        </article>
-        }
-      </div>
-    </section>
-
-    <section class="section section-dark" id="programma">
-      <div class="section-heading split-heading">
-        <div>
-          <p class="eyebrow">Programma-aanpak</p>
-          <h2>Trajecten die passen bij tempo, rol en volwassenheid.</h2>
-        </div>
-        <p>
-          Van een compacte inspiratiesessie tot een meerweeks leerprogramma: de vorm volgt het doel.
-        </p>
-      </div>
-
-      <div class="program-grid">
-        @for (track of programTracks; track track.title) {
-        <article class="program-card">
-          <h3>{{ track.title }}</h3>
-          <p class="program-audience">{{ track.audience }}</p>
-          <dl>
-            <div>
-              <dt>Format</dt>
-              <dd>{{ track.format }}</dd>
-            </div>
-            <div>
-              <dt>Resultaat</dt>
-              <dd>{{ track.result }}</dd>
-            </div>
-          </dl>
-        </article>
-        }
-      </div>
-    </section>
-
-    <section class="section section-accent" aria-labelledby="why-skilledin-title">
-      <div class="section-heading compact-heading">
-        <p class="eyebrow">Waarom Skilledin</p>
-        <h2 id="why-skilledin-title">Geen generieke slide-decks, maar leerervaringen die landen.</h2>
-      </div>
-
-      <div class="promise-grid">
-        <article>
-          <h3>Voor IT en business</h3>
-          <p>
-            Technische teams krijgen diepgang, eindgebruikers krijgen houvast en leidinggevenden krijgen overzicht.
-          </p>
-        </article>
-        <article>
-          <h3>Met eigen cases</h3>
-          <p>
-            We vertalen jullie tools, processen en risico's naar oefeningen die herkenbaar en bruikbaar zijn.
-          </p>
-        </article>
-        <article>
-          <h3>Meetbaar resultaat</h3>
-          <p>
-            Elk traject stuurt op concreet gedrag: slimmer samenwerken, veiliger werken en sneller waarde creëren.
-          </p>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer" id="contact">
-    <div>
-      <p class="eyebrow">Klaar voor de volgende stap?</p>
-      <h2>Plan een intake voor een maatwerk trainingstraject.</h2>
-    </div>
-
-    <div class="footer-actions">
-      <a class="button button-primary" href="mailto:hello@skilledin.com">hello@skilledin.com</a>
-      <p>Amsterdam · Incompany · Live online</p>
-    </div>
-  </footer>
+        <a class="button button-primary full-width-button" href="mailto:hello@skilledin.com">hello@skilledin.com</a>
+      </section>
+    </aside>
+  </div>
 </div>
